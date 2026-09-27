@@ -18,6 +18,10 @@ import Layout from '../layouts/Layout.astro';
           <a href="/parcours" class="cta">Découvrir le parcours</a>
           <a href="#contact" class="cta cta-secondaire">Nous contacter</a>
         </div>
+        <p class="aiguillage">
+          Vous cherchez un accompagnement pour vous, pas une formation&nbsp;?
+          <a href="/accompagnement">C’est par ici →</a>
+        </p>
       </div>
       <div class="hero-visuel">
         <img src="/images/splash-moovies.jpg" alt="Explosion de couleurs Moo'vies" />
@@ -261,6 +265,15 @@ import Layout from '../layouts/Layout.astro';
       background: transparent;
       color: var(--bleu-fonce);
       border: 2px solid var(--bleu);
+    }
+    .aiguillage {
+      margin: 1.2rem 0 0;
+      font-size: 0.92rem;
+      color: var(--gris);
+    }
+    .aiguillage a {
+      color: var(--fuchsia);
+      font-weight: 600;
     }
     .hero-visuel img {
       width: 100%;
