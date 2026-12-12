@@ -1,0 +1,144 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const themes = [
+  {
+    titre: 'Un mouvement propre à chacun',
+    etudes: [
+      {
+        nom: 'Reconnaître une personne à sa marche',
+        ref: 'Horst et coll., Computational and Structural Biotechnology Journal, 2023',
+        url: 'https://doi.org/10.1016/j.csbj.2023.06.009',
+        montre: 'À partir des forces exercées sur le sol pendant la marche, un algorithme a identifié les personnes dans 99,3 % des cas, parmi 671 adultes en bonne santé.',
+        limites: 'Cela montre que chacun bouge à sa façon. Cela ne valide pas une méthode de profilage en particulier.',
+      },
+    ],
+  },
+  {
+    titre: 'Les traces d’une blessure dans le mouvement',
+    etudes: [
+      {
+        nom: 'Après des entorses de cheville répétées',
+        ref: 'Xuan et coll., Mechanobiology in Medicine, 2026',
+        url: 'https://doi.org/10.1016/j.mbm.2026.100206',
+        montre: 'Cette synthèse de 18 revues observe, en cas d’instabilité chronique de la cheville, des modifications du mouvement qui reviennent, surtout à la réception d’un saut.',
+        limites: 'Les auteurs jugent les preuves insuffisantes pour conclure fermement sur la plupart des gestes étudiés. Le travail ne porte pas sur le traumatisme psychique.',
+      },
+    ],
+  },
+  {
+    titre: 'Somatic Experiencing et stress post-traumatique',
+    etudes: [
+      {
+        nom: 'Un premier essai encourageant',
+        ref: 'Brom et coll., Journal of Traumatic Stress, 2017',
+        url: 'https://doi.org/10.1002/jts.22189',
+        montre: 'Chez 63 adultes souffrant de stress post-traumatique, 15 séances ont réduit les symptômes de stress et de dépression.',
+        limites: 'Petit effectif, comparaison avec une liste d’attente, résultats surtout déclarés par les participants.',
+      },
+      {
+        nom: 'Mal de dos et stress post-traumatique',
+        ref: 'Andersen et coll., European Journal of Psychotraumatology, 2017',
+        url: 'https://doi.org/10.1080/20008198.2017.1331108',
+        montre: 'Chez 91 personnes, l’ajout de séances à la prise en charge habituelle a réduit les symptômes de stress post-traumatique.',
+        limites: 'Les auteurs s’interrogent eux-mêmes sur l’importance clinique de ces effets.',
+      },
+      {
+        nom: 'Un essai plus large, sans bénéfice ajouté',
+        ref: 'Andersen et coll., European Journal of Psychotraumatology, 2020',
+        url: 'https://doi.org/10.1080/20008198.2020.1797306',
+        montre: 'Chez 114 personnes, ajouter Somatic Experiencing à la kinésithérapie n’a apporté aucune différence significative.',
+        limites: 'Il concerne des personnes souffrant à la fois du bas du dos et de symptômes post-traumatiques.',
+      },
+      {
+        nom: 'Une vue d’ensemble',
+        ref: 'Kuhfuß et coll., European Journal of Psychotraumatology, 2021',
+        url: 'https://doi.org/10.1080/20008198.2021.1929023',
+        montre: 'Sur 16 travaux retenus, les auteurs relèvent des indices préliminaires d’effets positifs.',
+        limites: 'La qualité des études est inégale et des essais plus rigoureux sont nécessaires.',
+      },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Repères scientifiques — Moo'vie"
+  description="Ce que disent les publications sur le mouvement individuel, les traces des blessures et Somatic Experiencing, avec leurs limites."
+>
+  <div class="page">
+    <header>
+      <h1>Repères scientifiques</h1>
+      <p>
+        Moo’vie s’inspire de travaux sur le corps et le mouvement.
+        <strong>La méthode elle-même n’a pas encore été évaluée par une étude.</strong> Voici
+        quelques publications, avec ce qu’elles montrent et leurs limites.
+      </p>
+    </header>
+
+    {themes.map((t) => (
+      <section>
+        <h2>{t.titre}</h2>
+        {t.etudes.map((e) => (
+          <article>
+            <h3>{e.nom}</h3>
+            <p><strong>Ce qu’elle montre :</strong> {e.montre}</p>
+            <p><strong>Ses limites :</strong> {e.limites}</p>
+            <a href={e.url} target="_blank" rel="noopener">{e.ref} →</a>
+          </article>
+        ))}
+      </section>
+    ))}
+
+    <section class="manque">
+      <h2>Ce qui reste à étudier</h2>
+      <p>
+        Lors de notre recherche (décembre 2026), nous n’avons pas trouvé d’évaluation publiée
+        d’ActionTypes® ni d’Integral Somatic Psychology, ni d’étude chez l’adulte reliant la
+        persistance des réflexes archaïques aux traumatismes. Cette recherche n’était pas
+        exhaustive.
+      </p>
+    </section>
+  </div>
+
+  <style>
+    .page {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+    header {
+      text-align: center;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+      color: var(--bleu-fonce);
+    }
+    h2 {
+      font-size: clamp(1.4rem, 3vw, 1.8rem);
+      margin: 2.8rem 0 1rem;
+    }
+    p {
+      color: var(--gris);
+    }
+    p strong {
+      color: var(--encre);
+    }
+    article {
+      background: var(--fond-doux);
+      border-radius: 14px;
+      padding: 1.3rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+    h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      color: var(--violet);
+    }
+    a {
+      color: var(--bleu-fonce);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+  </style>
+</Layout>
