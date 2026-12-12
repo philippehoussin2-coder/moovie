@@ -6,6 +6,13 @@ const themes = [
     titre: 'Un mouvement propre à chacun',
     etudes: [
       {
+        nom: 'Une signature dans l’activité des muscles',
+        ref: 'Hug et coll., Journal of Applied Physiology, 2019',
+        url: 'https://doi.org/10.1152/japplphysiol.01101.2018',
+        montre: 'Chez 80 personnes, en marchant et en pédalant, un algorithme les a reconnues à l’activité de leurs muscles jusqu’à 99 % du temps le même jour, et 91 % d’un jour à l’autre (53 participants revenus).',
+        limites: 'L’étude porte sur les muscles des jambes et sur deux gestes. Elle ne teste pas le profilage ActionTypes®.',
+      },
+      {
         nom: 'Reconnaître une personne à sa marche',
         ref: 'Horst et coll., Computational and Structural Biotechnology Journal, 2023',
         url: 'https://doi.org/10.1016/j.csbj.2023.06.009',
@@ -90,6 +97,17 @@ const themes = [
       </section>
     ))}
 
+    <section>
+      <h2>Ouvrages de référence</h2>
+      <p>Ces livres présentent les approches. Ce ne sont pas des preuves d’efficacité.</p>
+      <ul>
+        <li>Peter A. Levine, <em>Waking the Tiger</em>, 1997</li>
+        <li>Peter A. Levine, <em>In an Unspoken Voice</em>, 2010</li>
+        <li>Raja Selvam, <em>The Practice of Embodying Emotions</em>, North Atlantic Books, 2022</li>
+        <li>Bertrand Théraulaz et Ralph Hippolyte, <em>La Bible des préférences motrices</em>, Amphora, 2021</li>
+      </ul>
+    </section>
+
     <section class="manque">
       <h2>Ce qui reste à étudier</h2>
       <p>
@@ -120,6 +138,10 @@ const themes = [
     }
     p {
       color: var(--gris);
+    }
+    li {
+      color: var(--gris);
+      margin-bottom: 0.4rem;
     }
     p strong {
       color: var(--encre);
