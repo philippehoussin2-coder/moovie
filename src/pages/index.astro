@@ -14,14 +14,16 @@ import Layout from '../layouts/Layout.astro';
           <strong>résilience</strong> — par le corps, le mouvement et la puissance qui l’anime,
           via l’approche <strong>ActionTypes®</strong>.
         </p>
-        <div class="cta-groupe">
-          <a href="/parcours" class="cta">Découvrir le parcours</a>
-          <a href="#contact" class="cta cta-secondaire">Nous contacter</a>
+        <div class="entrees">
+          <a href="/accompagnement" class="entree">
+            <strong>Je cherche un accompagnement</strong>
+            <span>Pour moi, à titre personnel →</span>
+          </a>
+          <a href="/parcours" class="entree entree-pro">
+            <strong>Je veux me former</strong>
+            <span>Praticien·nes du corps →</span>
+          </a>
         </div>
-        <p class="aiguillage">
-          Vous cherchez un accompagnement pour vous, pas une formation&nbsp;?
-          <a href="/accompagnement">C’est par ici →</a>
-        </p>
       </div>
       <div class="hero-visuel">
         <img src="/images/splash-moovies.jpg" alt="Explosion de couleurs Moo'vies" />
@@ -278,6 +280,36 @@ import Layout from '../layouts/Layout.astro';
     .aiguillage a {
       color: var(--fuchsia);
       font-weight: 600;
+    }
+    .entrees {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+    .entree {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding: 1.1rem 1.2rem;
+      border-radius: 16px;
+      background: var(--fuchsia);
+      color: #fff;
+      text-decoration: none;
+    }
+    .entree-pro {
+      background: var(--bleu-fonce);
+    }
+    .entree strong {
+      font-size: 1.1rem;
+      line-height: 1.3;
+    }
+    .entree span {
+      font-size: 0.9rem;
+    }
+    @media (max-width: 480px) {
+      .entrees {
+        grid-template-columns: 1fr;
+      }
     }
     .hero-visuel img {
       width: 100%;
