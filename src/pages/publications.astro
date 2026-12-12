@@ -4,20 +4,31 @@ import Layout from '../layouts/Layout.astro';
 const themes = [
   {
     titre: 'Un mouvement propre à chacun',
+    note: 'Une signature motrice mesurée en laboratoire n’est pas la même chose qu’un profil ActionTypes®. L’approche ActionTypes® décrit elle aussi des variations selon le contexte.',
     etudes: [
+      {
+        nom: 'Une signature qui se retrouve d’un jour à l’autre',
+        ref: 'Aeles et coll., Journal of the Royal Society Interface, 2021',
+        url: 'https://doi.org/10.1098/rsif.2020.0770',
+        montre: 'Chez 78 personnes, les traits musculaires propres à chacune se retrouvent entre la marche et le pédalage, et d’un jour à l’autre.',
+      },
+      {
+        nom: 'Une signature qui varie avec la vitesse',
+        ref: 'Sarcher et coll., Gait & Posture, 2024',
+        url: 'https://doi.org/10.1016/j.gaitpost.2023.09.001',
+        montre: 'Chez 50 adultes, l’activité des muscles permet de reconnaître chacun dans 92 à 100 % des cas à une même vitesse de marche. La signature change quand la marche devient très lente.',
+      },
       {
         nom: 'Une signature dans l’activité des muscles',
         ref: 'Hug et coll., Journal of Applied Physiology, 2019',
         url: 'https://doi.org/10.1152/japplphysiol.01101.2018',
         montre: 'Chez 80 personnes, en marchant et en pédalant, un algorithme les a reconnues à l’activité de leurs muscles jusqu’à 99 % du temps le même jour, et 91 % d’un jour à l’autre (53 participants revenus).',
-        limites: 'L’étude porte sur les muscles des jambes et sur deux gestes. Elle ne teste pas le profilage ActionTypes®.',
       },
       {
         nom: 'Reconnaître une personne à sa marche',
         ref: 'Horst et coll., Computational and Structural Biotechnology Journal, 2023',
         url: 'https://doi.org/10.1016/j.csbj.2023.06.009',
         montre: 'À partir des forces exercées sur le sol pendant la marche, un algorithme a identifié les personnes dans 99,3 % des cas, parmi 671 adultes en bonne santé.',
-        limites: 'Cela montre que chacun bouge à sa façon. Cela ne valide pas une méthode de profilage en particulier.',
       },
     ],
   },
@@ -29,7 +40,6 @@ const themes = [
         ref: 'Xuan et coll., Mechanobiology in Medicine, 2026',
         url: 'https://doi.org/10.1016/j.mbm.2026.100206',
         montre: 'Cette synthèse de 18 revues observe, en cas d’instabilité chronique de la cheville, des modifications du mouvement qui reviennent, surtout à la réception d’un saut.',
-        limites: 'Les auteurs jugent les preuves insuffisantes pour conclure fermement sur la plupart des gestes étudiés. Le travail ne porte pas sur le traumatisme psychique.',
       },
     ],
   },
@@ -41,28 +51,24 @@ const themes = [
         ref: 'Brom et coll., Journal of Traumatic Stress, 2017',
         url: 'https://doi.org/10.1002/jts.22189',
         montre: 'Chez 63 adultes souffrant de stress post-traumatique, 15 séances ont réduit les symptômes de stress et de dépression.',
-        limites: 'Petit effectif, comparaison avec une liste d’attente, résultats surtout déclarés par les participants.',
       },
       {
         nom: 'Mal de dos et stress post-traumatique',
         ref: 'Andersen et coll., European Journal of Psychotraumatology, 2017',
         url: 'https://doi.org/10.1080/20008198.2017.1331108',
         montre: 'Chez 91 personnes, l’ajout de séances à la prise en charge habituelle a réduit les symptômes de stress post-traumatique.',
-        limites: 'Les auteurs s’interrogent eux-mêmes sur l’importance clinique de ces effets.',
       },
       {
         nom: 'Un essai plus large, sans bénéfice ajouté',
         ref: 'Andersen et coll., European Journal of Psychotraumatology, 2020',
         url: 'https://doi.org/10.1080/20008198.2020.1797306',
         montre: 'Chez 114 personnes, ajouter Somatic Experiencing à la kinésithérapie n’a apporté aucune différence significative.',
-        limites: 'Il concerne des personnes souffrant à la fois du bas du dos et de symptômes post-traumatiques.',
       },
       {
         nom: 'Une vue d’ensemble',
         ref: 'Kuhfuß et coll., European Journal of Psychotraumatology, 2021',
         url: 'https://doi.org/10.1080/20008198.2021.1929023',
         montre: 'Sur 16 travaux retenus, les auteurs relèvent des indices préliminaires d’effets positifs.',
-        limites: 'La qualité des études est inégale et des essais plus rigoureux sont nécessaires.',
       },
     ],
   },
@@ -71,7 +77,7 @@ const themes = [
 
 <Layout
   title="Repères scientifiques — Moo'vie"
-  description="Ce que disent les publications sur le mouvement individuel, les traces des blessures et Somatic Experiencing, avec leurs limites."
+  description="Ce que disent les publications sur le mouvement individuel, les traces des blessures et Somatic Experiencing."
 >
   <div class="page">
     <header>
@@ -79,18 +85,18 @@ const themes = [
       <p>
         Moo’vie s’inspire de travaux sur le corps et le mouvement.
         <strong>La méthode elle-même n’a pas encore été évaluée par une étude.</strong> Voici
-        quelques publications, avec ce qu’elles montrent et leurs limites.
+        quelques publications et ce qu’elles montrent.
       </p>
     </header>
 
     {themes.map((t) => (
       <section>
         <h2>{t.titre}</h2>
+        {'note' in t && <p>{t.note}</p>}
         {t.etudes.map((e) => (
           <article>
             <h3>{e.nom}</h3>
             <p><strong>Ce qu’elle montre :</strong> {e.montre}</p>
-            <p><strong>Ses limites :</strong> {e.limites}</p>
             <a href={e.url} target="_blank" rel="noopener">{e.ref} →</a>
           </article>
         ))}
