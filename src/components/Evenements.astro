@@ -1,0 +1,69 @@
+---
+const evenements = [
+  'Blessures physiques (fractures, entorses)',
+  'Accidents de la circulation',
+  'Chirurgie',
+  'Chutes',
+  'Noyades',
+  'Agressions',
+  'Attentats',
+  'Faits de guerre',
+  'Traumatismes précoces',
+  'Décès d’un proche, deuil',
+];
+---
+
+<section class="evenements">
+  <h2>Quelles blessures de vie accompagnons-nous&nbsp;?</h2>
+  <p>
+    Un évènement peut être passé depuis longtemps et laisser des traces dans le corps : tensions,
+    peurs, figement, réactions qui nous échappent. C’est à ces traces que s’adresse Moo’vie, par
+    exemple après :
+  </p>
+  <ul>
+    {evenements.map((e) => <li>{e}</li>)}
+    <li>… et d’autres histoires de vie</li>
+  </ul>
+  <p class="precision">
+    Moo’vie complète les soins médicaux et psychologiques, sans les remplacer.
+  </p>
+</section>
+
+<style>
+  .evenements {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 2rem;
+    text-align: center;
+  }
+  h2 {
+    font-size: clamp(1.5rem, 3.4vw, 2.05rem);
+    color: var(--encre);
+    margin: 0 0 1rem;
+  }
+  p {
+    color: var(--gris);
+    font-size: 1.05rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 1.4rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.7rem;
+  }
+  li {
+    background: var(--fond-doux);
+    border: 1px solid rgba(43, 156, 216, 0.3);
+    border-radius: 999px;
+    padding: 0.5rem 1.1rem;
+    font-weight: 600;
+    color: var(--bleu-fonce);
+  }
+  .precision {
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+</style>
