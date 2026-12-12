@@ -44,6 +44,30 @@ const themes = [
     ],
   },
   {
+    titre: 'Douleur et mémoire',
+    etudes: [
+      {
+        nom: 'Un système nerveux devenu plus sensible',
+        ref: 'Woolf, Pain, 2011',
+        url: 'https://doi.org/10.1016/j.pain.2010.09.030',
+        montre: 'Cette revue décrit la sensibilisation centrale : les voies nerveuses de la douleur deviennent durablement plus excitables, de façon réversible. L’auteur estime qu’elle contribue probablement à plusieurs douleurs, dont celles qui suivent une chirurgie.',
+      },
+      {
+        nom: 'La douleur chronique comme apprentissage',
+        ref: 'Apkarian et coll., Progress in Neurobiology, 2009',
+        url: 'https://doi.org/10.1016/j.pneurobio.2008.09.018',
+        montre: 'Cette revue propose un modèle du passage de la douleur aiguë à la douleur chronique, où apprentissage et mémoire jouent un rôle central.',
+      },
+      {
+        nom: 'Le point de vue d’un clinicien',
+        ref: 'Dr Stéphane Cascua, médecin du sport, article de blog, 2024',
+        url: 'https://www.docteurstephanecascua.com/post/la-douleur-memorisee-la-plaie-du-sportif',
+        label: 'Ce qu’il propose :',
+        montre: 'Chez le sportif, une douleur peut rester mémorisée après la guérison. Il conseille notamment une reprise progressive de l’activité et l’acceptation des sensations.',
+      },
+    ],
+  },
+  {
     titre: 'Somatic Experiencing et stress post-traumatique',
     etudes: [
       {
@@ -102,7 +126,7 @@ const themes = [
         {t.etudes.map((e) => (
           <article>
             <h3>{e.nom}</h3>
-            <p><strong>Ce qu’elle montre :</strong> {e.montre}</p>
+            <p><strong>{'label' in e ? e.label : 'Ce qu’elle montre :'}</strong> {e.montre}</p>
             <a href={e.url} target="_blank" rel="noopener">{e.ref} →</a>
           </article>
         ))}
